@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="./PakflixIcon.ico" type="image/x-icon">
+  <title>PAKFLIX | Detail</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="detail-page">
+  <div id="movie-detail" class="movie-detail"></div>
+
+  <script>
+    const API_KEY = "4a55dcc5";
+    const params = new URLSearchParams(window.location.search);
+    const movieId = params.get("id");
+
+    async function loadMovieDetails() {
+      const res = await fetch(`https://www.omdbapi.com/?apikey=${API_KEY}&i=${movieId}&plot=full`);
+      const data = await res.json();
+
+      const container = document.getElementById("movie-detail");
+      if (data.Response === "True") {
+        container.innerHTML = `
+          <div class="detail-card">
+            <img src="${data.Poster !== 'N/A' ? data.Poster : 'https://via.placeholder.com/400x600?text=No+Image'}" alt="${data.Title}">
+            <div class="info">
+              <h1>${data.Title}</h1>
+              <p><strong>Year:</strong> ${data.Year}</p>
+              <p><strong>Genre:</strong> ${data.Genre}</p>
+              <p><strong>Director:</strong> ${data.Director}</p>
+              <p><strong>Actors:</strong> ${data.Actors}</p>
+              <p><strong>IMDb Rating:</strong> ⭐ ${data.imdbRating}</p>
+              <p><strong>Plot:</strong> ${data.Plot}</p>
+              <button onclick="window.location.href='index.html'">⬅ Back to Home</button>
+            </div>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `<h2 style="text-align:center;">Movie not found.</h2>`;
+      }
+    }
+
+    loadMovieDetails();
+  </script>
+</body>
+
+</html>

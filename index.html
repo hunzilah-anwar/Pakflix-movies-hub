@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="./PakflixIcon.ico" type="image/x-icon">
+    <title>PAKFLIX | Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <div><a href="index.html" class="logo">PAKFLIX</a></div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search movies..." />
+            <button id="searchBtn">Search</button>
+        </div>
+    </header>
+    <main>
+        <section class="hero-section">
+            <div class="hero-bg">
+                <img src="./header_signin_section.jpg" alt="">
+            </div>
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <h1>Welcome to <span>PAKFLIX</span></h1>
+                <p>Stream unlimited movies, shows, and entertainment anytime, anywhere.</p>
+                <button class="hero-btn" onclick="scrollToMovies()">Explore Now</button>
+            </div>
+        </section>
+
+        <div class="content">
+            <div id="movie-sections"></div>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <a href="index.html" class="logo">PAKFLIX</a>
+                <p class="tagline">Watch anywhere. Anytime.</p>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>About</h3>
+                    <ul>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Help</h3>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Account</a></li>
+                        <li><a href="#">Privacy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Feedback</a></li>
+                        <li><a href="#">Advertise</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Follow Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 PAKFLIX. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
